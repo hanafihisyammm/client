@@ -341,7 +341,7 @@ export default function Dashboard() {
         </div>
       )}
 
-      <div className={`space-y-6 ${viewMode === 'board' ? 'lg:flex lg:min-h-0 lg:flex-1 lg:flex-col' : ''}`}>
+      <div className={`space-y-6 ${viewMode === 'board' ? 'lg:flex lg:flex-1 lg:flex-col' : ''}`}>
         {/* Header */}
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>

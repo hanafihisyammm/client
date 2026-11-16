@@ -19,16 +19,16 @@ export default function AppSidebarLayout({
         <AppShell variant="sidebar">
             <FlashMessages />
             <AppSidebar />
-            {/* On large screens fillHeight caps the page at the viewport (less the inset margin) */}
+            {/* On large screens fillHeight caps the page at the viewport (less the inset margin), scrolling only when the content cannot shrink further */}
             <AppContent
                 variant="sidebar"
-                className={cn('overflow-x-hidden', fillHeight && 'lg:h-[calc(100svh-(--spacing(4)))] lg:overflow-hidden')}
+                className={cn('overflow-x-hidden', fillHeight && 'lg:h-[calc(100svh-(--spacing(4)))] lg:overflow-y-auto')}
             >
                 <OfflineBanner />
                 <ImpersonationBanner />
                 <InstallAppBanner />
                 <AppSidebarHeader breadcrumbs={breadcrumbs} />
-                <div className={cn('px-6 pt-4 pb-6', fillHeight && 'lg:flex lg:min-h-0 lg:flex-1 lg:flex-col')}>
+                <div className={cn('px-6 pt-4 pb-6', fillHeight && 'lg:flex lg:flex-1 lg:flex-col')}>
                     {children}
                 </div>
             </AppContent>

@@ -239,7 +239,8 @@ export default function KanbanBoard({ reports, canDrag = false, onMoved, onlySta
     const columns = onlyStatus ? allColumns.filter(column => column.status === onlyStatus) : allColumns;
 
     return (
-        <div className="flex min-h-0 flex-1 flex-col">
+        // Columns never shrink below ~2-3 cards; on short windows the page scrolls instead
+        <div className="flex min-h-0 flex-1 flex-col lg:min-h-[520px]">
             <div className="flex min-h-0 flex-1 gap-4 overflow-x-auto pb-4">
                 {columns.map(({ status, reports }) => (
                     <KanbanColumn
