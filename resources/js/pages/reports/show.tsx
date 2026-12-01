@@ -1226,7 +1226,7 @@ export default function ReportShow() {
                                 value={editingComment.text}
                                 onChange={(e) => setEditingComment({ id: comment.id, text: e.target.value })}
                                 rows={3}
-                                maxLength={2000}
+                                maxLength={50000}
                                 autoFocus
                               />
                               <div className="flex gap-2 justify-end">
