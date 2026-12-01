@@ -303,7 +303,7 @@ class ReportController extends Controller
                 }
 
                 $validated = $request->validate([
-                    'resolution_summary' => 'nullable|string|max:2000'
+                    'resolution_summary' => 'nullable|string|max:50000'
                 ]);
 
                 $report->resolve($user, $validated['resolution_summary'] ?? 'Issue resolved');
@@ -331,7 +331,7 @@ class ReportController extends Controller
                 }
 
                 $validated = $request->validate([
-                    'comment' => 'nullable|string|max:2000'
+                    'comment' => 'nullable|string|max:50000'
                 ]);
 
                 $report->reopen($user, $validated['comment'] ?? null);
@@ -352,7 +352,7 @@ class ReportController extends Controller
             case 'transition':
                 $validated = $request->validate([
                     'new_status' => ['required', Rule::in(Report::STATUSES)],
-                    'resolution_summary' => 'nullable|string|max:2000'
+                    'resolution_summary' => 'nullable|string|max:50000'
                 ]);
 
                 if (!$report->canTransitionTo($validated['new_status'])) {
@@ -551,7 +551,7 @@ class ReportController extends Controller
             case 'add_comment':
                 // Text, files, or both: a screenshot or spreadsheet alone is a comment too
                 $validated = $request->validate([
-                    'comment' => 'nullable|required_without:images|string|max:2000',
+                    'comment' => 'nullable|required_without:images|string|max:50000',
                     'images' => 'nullable|array|max:5',
                     'images.*' => $this->commentFileRules(),
                 ]);
@@ -588,7 +588,7 @@ class ReportController extends Controller
             case 'edit_comment':
                 $validated = $request->validate([
                     'comment_id' => 'required|integer',
-                    'comment' => 'nullable|string|max:2000',
+                    'comment' => 'nullable|string|max:50000',
                 ]);
 
                 $comment = $report->comments()->findOrFail($validated['comment_id']);
